@@ -49,18 +49,18 @@ import {
   Instagram as InstagramIcon,
   GitHub as GitHubIcon,
   Phone as PhoneIcon,
+  Logout as LogoutIcon,
+  Dashboard as DashboardIcon,
 } from '@mui/icons-material';
 import GlassModal from '../components/GlassModal';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useAuth } from '../contexts/AuthContext';
-
 // ========== PREMIUM IMPORTS ==========
 import { motion, useInView, Variants } from 'framer-motion';
 import { useSpring, animated } from '@react-spring/web';
 import { useGesture } from '@use-gesture/react';
 import confetti from 'canvas-confetti';
 import gsap from 'gsap';
-
 // ========== COLOR PALETTE ==========
 const colors = {
   primary: '#2F6BFF',
@@ -82,13 +82,11 @@ const colors = {
   cardShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)',
   cardShadowHover: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
 };
-
 const radius = {
   card: 8,
   button: 12,
   pill: 20,
 };
-
 // ========== TYPING EFFECT HOOK ==========
 const useTypingEffect = (text: string, speed: number = 40) => {
   const [displayedText, setDisplayedText] = useState('');
@@ -107,7 +105,6 @@ const useTypingEffect = (text: string, speed: number = 40) => {
   }, [text, speed]);
   return displayedText;
 };
-
 // ================= PREMIUM ENHANCEMENTS =================
 const useParallax = (layerRef: React.RefObject<HTMLElement>, speed: number) => {
   useEffect(() => {
@@ -121,10 +118,8 @@ const useParallax = (layerRef: React.RefObject<HTMLElement>, speed: number) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [layerRef, speed]);
 };
-
 const CursorGlow = () => {
   const glowRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (glowRef.current) {
@@ -134,7 +129,6 @@ const CursorGlow = () => {
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
-
   return (
     <Box
       ref={glowRef}
@@ -156,10 +150,8 @@ const CursorGlow = () => {
     />
   );
 };
-
 const ScrollProgress = () => {
   const [progress, setProgress] = useState(0);
-
   useEffect(() => {
     const handleScroll = () => {
       const winScroll = document.documentElement.scrollTop;
@@ -170,7 +162,6 @@ const ScrollProgress = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
   return (
     <Box
       sx={{
@@ -186,7 +177,6 @@ const ScrollProgress = () => {
     />
   );
 };
-
 // ========== TILT CARD COMPONENT ==========
 const TiltCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const calc = (x: number, y: number) => [
@@ -194,9 +184,7 @@ const TiltCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     (x - window.innerWidth / 2) / 20,
     1.02,
   ];
-
   const [{ xys }, api] = useSpring(() => ({ xys: [0, 0, 1] }));
-
   const bind = useGesture({
     onHover: ({ hovering }) => {
       api({ xys: hovering ? [0, 0, 1.02] : [0, 0, 1] });
@@ -206,7 +194,6 @@ const TiltCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       api({ xys: calc(px, py) });
     },
   });
-
   return (
     <animated.div
       {...bind()}
@@ -221,23 +208,19 @@ const TiltCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     </animated.div>
   );
 };
-
 // ========== MOTION VARIANTS ==========
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 50 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
 };
-
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
 };
-
 const childVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
 };
-
 // ========== HOVER GLOW WRAPPER ==========
 interface HoverGlowProps {
   children: React.ReactNode;
@@ -247,7 +230,6 @@ interface HoverGlowProps {
   className?: string;
   sx?: SxProps<Theme>;
 }
-
 const HoverGlow: React.FC<HoverGlowProps> = ({
   children,
   color = colors.primary,
@@ -257,7 +239,6 @@ const HoverGlow: React.FC<HoverGlowProps> = ({
   sx = {},
 }) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!wrapperRef.current) return;
     const rect = wrapperRef.current.getBoundingClientRect();
@@ -266,7 +247,6 @@ const HoverGlow: React.FC<HoverGlowProps> = ({
     wrapperRef.current.style.setProperty('--mouse-x', `${x}%`);
     wrapperRef.current.style.setProperty('--mouse-y', `${y}%`);
   };
-
   return (
     <motion.div whileHover={{ scale: 1.02, rotate: 0.5, transition: { type: 'spring', stiffness: 300 } }}>
       <Box
@@ -315,7 +295,6 @@ const HoverGlow: React.FC<HoverGlowProps> = ({
     </motion.div>
   );
 };
-
 // ========== FOOTER COMPONENT ==========
 const Footer: React.FC = () => {
   return (
@@ -406,7 +385,6 @@ const Footer: React.FC = () => {
               </IconButton>
             </Box>
           </Grid>
-
           {/* Product Links */}
           <Grid item xs={12} sm={6} md={2}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600, color: colors.textPrimary, mb: 2 }}>
@@ -430,7 +408,6 @@ const Footer: React.FC = () => {
               ))}
             </Box>
           </Grid>
-
           {/* Resources Links */}
           <Grid item xs={12} sm={6} md={2}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600, color: colors.textPrimary, mb: 2 }}>
@@ -454,7 +431,6 @@ const Footer: React.FC = () => {
               ))}
             </Box>
           </Grid>
-
           {/* Contact Column */}
           <Grid item xs={12} md={4}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600, color: colors.textPrimary, mb: 2 }}>
@@ -482,9 +458,7 @@ const Footer: React.FC = () => {
             </Box>
           </Grid>
         </Grid>
-
         <Divider sx={{ my: 4, borderColor: colors.border }} />
-
         {/* Bottom Bar */}
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
           <Typography variant="body2" color={colors.textSecondary}>
@@ -511,19 +485,21 @@ const Footer: React.FC = () => {
     </Box>
   );
 };
-
-// ========== COUNT-UP ANIMATION COMPONENT ==========
-const CountUp: React.FC<{ end: number; suffix?: string; duration?: number }> = ({ 
-  end, 
-  suffix = '', 
-  duration = 2000 
+// ========== COUNT-UP ANIMATION COMPONENT (modified to start only when in view) ==========
+const CountUp: React.FC<{ end: number; suffix?: string; duration?: number; start?: boolean }> = ({
+  end,
+  suffix = '',
+  duration = 2000,
+  start = false,
 }) => {
   const [count, setCount] = useState(0);
-
   useEffect(() => {
+    if (!start) {
+      setCount(0);
+      return;
+    }
     let startTime: number;
     let frame: number;
-
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
@@ -532,61 +508,51 @@ const CountUp: React.FC<{ end: number; suffix?: string; duration?: number }> = (
         frame = requestAnimationFrame(animate);
       }
     };
-
     frame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frame);
-  }, [end, duration]);
-
+  }, [end, duration, start]);
   return (
     <Typography variant="h3" sx={{ fontWeight: 700, color: colors.primary, mb: 1 }}>
       {count}{suffix}
     </Typography>
   );
 };
-
 // ========== MAIN HOME COMPONENT ==========
 const Home: React.FC = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const navigate = useNavigate();
-  const { login, registerClient, isAuthenticated } = useAuth(); // FIXED: Changed 'register' to 'registerClient'
-
+  const { login, registerClient, isAuthenticated, logout } = useAuth(); // added logout
   const [openLogin, setOpenLogin] = useState(false);
   const [openRegister, setOpenRegister] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-
   // Login form state
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
-
   // Register form state
   const [registerName, setRegisterName] = useState('');
   const [registerEmail, setRegisterEmail] = useState('');
   const [registerPassword, setRegisterPassword] = useState('');
   const [registerConfirmPassword, setRegisterConfirmPassword] = useState('');
   const [registerError, setRegisterError] = useState('');
-
   // Refs for sections
   const featuresRef = useRef<HTMLDivElement>(null);
   const howItWorksRef = useRef<HTMLDivElement>(null);
   const pricingRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
-
+  const statsRef = useRef<HTMLDivElement>(null); // new ref for statistics section
   // Initialize scroll reveal
   useScrollReveal();
-
   // Parallax layers refs
   const layer1Ref = useRef<HTMLDivElement>(null);
   const layer2Ref = useRef<HTMLDivElement>(null);
   const layer3Ref = useRef<HTMLDivElement>(null);
-
   useParallax(layer1Ref, 0.1);
   useParallax(layer2Ref, 0.2);
   useParallax(layer3Ref, 0.05);
-
   // GSAP gradient animation
   useEffect(() => {
     if (layer1Ref.current) {
@@ -599,7 +565,6 @@ const Home: React.FC = () => {
       });
     }
   }, []);
-
   // Header scroll effect
   useEffect(() => {
     const handleScroll = () => {
@@ -608,7 +573,6 @@ const Home: React.FC = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
   // Intersection Observer for active section
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -621,22 +585,20 @@ const Home: React.FC = () => {
       },
       { threshold: 0.5, rootMargin: '-80px 0px 0px 0px' }
     );
-
     const sections = [featuresRef, howItWorksRef, pricingRef, contactRef].map(ref => ref.current).filter(Boolean);
     sections.forEach((section) => {
       if (section) observer.observe(section);
     });
-
     return () => observer.disconnect();
   }, []);
-
+  // useInView for statistics section (triggers counting animation)
+  const isStatsInView = useInView(statsRef, { once: true, amount: 0.3 });
   const originalHero = {
     headline: 'Welcome to Appointo',
     subtext:
       'Streamline your appointment scheduling process. Book, manage, and track appointments with ease using our modern scheduling system.',
   };
   const typedSubtext = useTypingEffect(originalHero.subtext, 40);
-
   const originalFeatures = [
     {
       icon: <CalendarIcon sx={{ fontSize: 48 }} />,
@@ -654,12 +616,10 @@ const Home: React.FC = () => {
       description: 'Never miss an appointment with automated reminders.',
     },
   ];
-
   const problemSolutionItems = {
     problems: ['Long queues', 'Double booking', 'No reminders', 'Manual scheduling'],
     solutions: ['Real-time availability', 'Automated reminders', 'Smart scheduling', 'Centralized management'],
   };
-
   const howItWorks = [
     {
       icon: <CalendarIcon sx={{ fontSize: 48 }} />,
@@ -677,35 +637,26 @@ const Home: React.FC = () => {
       description: 'Receive instant confirmation and automated reminders',
     },
   ];
-
   // Texture animation ref
   const textureRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     let x = 0;
     let y = 0;
     let animationFrame: number;
-
     const animate = () => {
       x += 0.05;
       y += 0.03;
-
       if (textureRef.current) {
         textureRef.current.style.backgroundPosition = `${x}px ${y}px`;
       }
-
       animationFrame = requestAnimationFrame(animate);
     };
-
     animate();
-
     return () => cancelAnimationFrame(animationFrame);
   }, []);
-
   // Confetti trigger for testimonials
   const testimonialRef = useRef(null);
   const isTestimonialInView = useInView(testimonialRef, { once: true, amount: 0.5 });
-
   useEffect(() => {
     if (isTestimonialInView) {
       confetti({
@@ -716,32 +667,27 @@ const Home: React.FC = () => {
       });
     }
   }, [isTestimonialInView]);
-
   // ========== HERO IMAGE CAROUSEL ==========
   const heroImages = ['/hero1.jpg', '/hero2.jpg', '/hero3.jpg', '/hero4.jpg'];
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
     }, 6000);
     return () => clearInterval(interval);
   }, [heroImages.length]);
-
   const scrollToSection = (ref: React.RefObject<HTMLDivElement>) => {
     if (ref.current) {
       ref.current.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
   const navItems = [
     { label: 'Features', ref: featuresRef, id: 'features' },
     { label: 'How It Works', ref: howItWorksRef, id: 'how-it-works' },
     { label: 'Pricing', ref: pricingRef, id: 'pricing' },
     { label: 'Contact', ref: contactRef, id: 'contact' },
   ];
-
-  // Login handler - FIXED error handling
+  // Login handler
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
@@ -753,8 +699,7 @@ const Home: React.FC = () => {
       setLoginError(error.message || 'Invalid email or password. Please try again.');
     }
   };
-
-  // Register handler - FIXED to use registerClient instead of register
+  // Register handler
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setRegisterError('');
@@ -775,12 +720,15 @@ const Home: React.FC = () => {
       setRegisterError(error.message || 'Registration failed. Please try again.');
     }
   };
-
+  // Logout handler
+  const handleLogout = async () => {
+    await logout();
+    navigate('/');
+  };
   return (
     <Box sx={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
       <ScrollProgress />
       <CursorGlow />
-
       {/* Global premium background system */}
       <Box sx={{ position: 'absolute', inset: 0, zIndex: -10 }}>
         <Box sx={{ position: 'absolute', inset: 0, bgcolor: '#ffffff' }} />
@@ -838,7 +786,6 @@ const Home: React.FC = () => {
           <Box sx={{ position: 'absolute', bottom: '30%', left: '30%', width: '60vw', height: '60vw', background: `radial-gradient(circle, ${alpha(colors.accent, 0.06)} 0%, transparent 70%)`, filter: 'blur(120px)' }} />
         </Box>
       </Box>
-
       {/* ========== HEADER ========== */}
       <Box
         sx={{
@@ -900,7 +847,6 @@ const Home: React.FC = () => {
                 }}
               />
             </Box>
-
             {/* Desktop Navigation */}
             {!isMobile && (
               <Box sx={{ display: 'flex', gap: 4 }}>
@@ -937,52 +883,102 @@ const Home: React.FC = () => {
                 ))}
               </Box>
             )}
-
-            {/* Right Actions - Login & Sign Up */}
+            {/* Right Actions - Conditional Login/Signup or Dashboard/Logout */}
             {!isMobile ? (
               <Box sx={{ display: 'flex', gap: 2 }}>
-                <Button
-                  variant="outlined"
-                  onClick={() => setOpenLogin(true)}
-                  sx={{
-                    borderColor: colors.primary,
-                    color: colors.primary,
-                    borderRadius: radius.button,
-                    px: 3,
-                    py: 1,
-                    fontWeight: 600,
-                    fontSize: '0.95rem',
-                    textTransform: 'none',
-                    '&:hover': {
-                      bgcolor: '#F1F6FF',
-                      borderColor: colors.primaryDark,
-                      color: colors.primaryDark,
-                    },
-                  }}
-                >
-                  Log in
-                </Button>
-                <Button
-                  variant="contained"
-                  onClick={() => setOpenRegister(true)}
-                  sx={{
-                    background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryLight})`,
-                    borderRadius: radius.button,
-                    px: 3,
-                    py: 1,
-                    fontWeight: 600,
-                    fontSize: '0.95rem',
-                    textTransform: 'none',
-                    boxShadow: `0 6px 16px ${alpha(colors.primary, 0.25)}`,
-                    '&:hover': {
-                      background: `linear-gradient(135deg, ${colors.primaryDark}, ${colors.primary})`,
-                      transform: 'translateY(-2px)',
-                      boxShadow: `0 12px 20px ${alpha(colors.primary, 0.35)}`,
-                    },
-                  }}
-                >
-                  Sign up
-                </Button>
+                {!isAuthenticated ? (
+                  <>
+                    <Button
+                      variant="outlined"
+                      onClick={() => setOpenLogin(true)}
+                      sx={{
+                        borderColor: colors.primary,
+                        color: colors.primary,
+                        borderRadius: radius.button,
+                        px: 3,
+                        py: 1,
+                        fontWeight: 600,
+                        fontSize: '0.95rem',
+                        textTransform: 'none',
+                        '&:hover': {
+                          bgcolor: '#F1F6FF',
+                          borderColor: colors.primaryDark,
+                          color: colors.primaryDark,
+                        },
+                      }}
+                    >
+                      Log in
+                    </Button>
+                    <Button
+                      variant="contained"
+                      onClick={() => setOpenRegister(true)}
+                      sx={{
+                        background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryLight})`,
+                        borderRadius: radius.button,
+                        px: 3,
+                        py: 1,
+                        fontWeight: 600,
+                        fontSize: '0.95rem',
+                        textTransform: 'none',
+                        boxShadow: `0 6px 16px ${alpha(colors.primary, 0.25)}`,
+                        '&:hover': {
+                          background: `linear-gradient(135deg, ${colors.primaryDark}, ${colors.primary})`,
+                          transform: 'translateY(-2px)',
+                          boxShadow: `0 12px 20px ${alpha(colors.primary, 0.35)}`,
+                        },
+                      }}
+                    >
+                      Sign up
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      variant="outlined"
+                      startIcon={<DashboardIcon />}
+                      onClick={() => navigate('/dashboard')}
+                      sx={{
+                        borderColor: colors.primary,
+                        color: colors.primary,
+                        borderRadius: radius.button,
+                        px: 3,
+                        py: 1,
+                        fontWeight: 600,
+                        fontSize: '0.95rem',
+                        textTransform: 'none',
+                        '&:hover': {
+                          bgcolor: '#F1F6FF',
+                          borderColor: colors.primaryDark,
+                          color: colors.primaryDark,
+                        },
+                      }}
+                    >
+                      Dashboard
+                    </Button>
+                    <Button
+                      variant="contained"
+                      startIcon={<LogoutIcon />}
+                      onClick={handleLogout}
+                      sx={{
+                        background: `linear-gradient(135deg, ${colors.error}, ${colors.error})`,
+                        borderRadius: radius.button,
+                        px: 3,
+                        py: 1,
+                        fontWeight: 600,
+                        fontSize: '0.95rem',
+                        textTransform: 'none',
+                        boxShadow: `0 6px 16px ${alpha(colors.error, 0.25)}`,
+                        '&:hover': {
+                          background: `linear-gradient(135deg, ${colors.error}, ${colors.error})`,
+                          transform: 'translateY(-2px)',
+                          boxShadow: `0 12px 20px ${alpha(colors.error, 0.35)}`,
+                        },
+                      }}
+                    >
+                      Logout
+                    </Button>
+                  </>
+                )}
               </Box>
             ) : (
               <IconButton onClick={() => setMobileMenuOpen(true)}>
@@ -991,7 +987,6 @@ const Home: React.FC = () => {
             )}
           </Box>
         </Container>
-
         {/* Mobile Menu Drawer */}
         {mobileMenuOpen && (
           <Box
@@ -1027,33 +1022,63 @@ const Home: React.FC = () => {
                   {item.label}
                 </Typography>
               ))}
-              <Button
-                variant="outlined"
-                fullWidth
-                onClick={() => {
-                  setOpenLogin(true);
-                  setMobileMenuOpen(false);
-                }}
-                sx={{ mt: 2, borderColor: colors.primary, color: colors.primary }}
-              >
-                Log in
-              </Button>
-              <Button
-                variant="contained"
-                fullWidth
-                onClick={() => {
-                  setOpenRegister(true);
-                  setMobileMenuOpen(false);
-                }}
-                sx={{ bgcolor: colors.primary }}
-              >
-                Sign up
-              </Button>
+              {!isAuthenticated ? (
+                <>
+                  <Button
+                    variant="outlined"
+                    fullWidth
+                    onClick={() => {
+                      setOpenLogin(true);
+                      setMobileMenuOpen(false);
+                    }}
+                    sx={{ mt: 2, borderColor: colors.primary, color: colors.primary }}
+                  >
+                    Log in
+                  </Button>
+                  <Button
+                    variant="contained"
+                    fullWidth
+                    onClick={() => {
+                      setOpenRegister(true);
+                      setMobileMenuOpen(false);
+                    }}
+                    sx={{ bgcolor: colors.primary }}
+                  >
+                    Sign up
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button
+                    variant="outlined"
+                    fullWidth
+                    startIcon={<DashboardIcon />}
+                    onClick={() => {
+                      navigate('/dashboard');
+                      setMobileMenuOpen(false);
+                    }}
+                    sx={{ mt: 2, borderColor: colors.primary, color: colors.primary }}
+                  >
+                    Dashboard
+                  </Button>
+                  <Button
+                    variant="contained"
+                    fullWidth
+                    startIcon={<LogoutIcon />}
+                    onClick={() => {
+                      handleLogout();
+                      setMobileMenuOpen(false);
+                    }}
+                    sx={{ bgcolor: colors.error }}
+                  >
+                    Logout
+                  </Button>
+                </>
+              )}
             </Box>
           </Box>
         )}
       </Box>
-
       {/* ========== HERO SECTION ========== */}
       <Box
         sx={{
@@ -1110,7 +1135,6 @@ const Home: React.FC = () => {
             }}
           />
         </Box>
-
         <Container maxWidth="xl" sx={{ position: 'relative', zIndex: 2 }}>
           <Grid container spacing={4} alignItems="center">
             {/* Left column – text */}
@@ -1135,7 +1159,6 @@ const Home: React.FC = () => {
                   Appointo
                 </Typography>
               </motion.div>
-
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1165,9 +1188,8 @@ const Home: React.FC = () => {
                   />
                 </Typography>
               </motion.div>
-
               <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-                {/* BOOK AN APPOINTMENT */}
+                {/* BOOK AN APPOINTMENT - always visible */}
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -1203,49 +1225,49 @@ const Home: React.FC = () => {
                     </Button>
                   </HoverGlow>
                 </motion.div>
-
-                {/* JOIN AS PROFESSIONAL */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.8 }}
-                >
-                  <HoverGlow borderRadius={radius.button} color="#FFFFFF" lift>
-                    <Button
-                      variant="outlined"
-                      size="large"
-                      startIcon={<PersonIcon />}
-                      onClick={() => setOpenRegister(true)}
-                      disableRipple
-                      sx={{
-                        borderColor: '#FFFFFF',
-                        color: '#FFFFFF',
-                        borderRadius: radius.button,
-                        px: 4,
-                        py: 1.5,
-                        fontWeight: 700,
-                        fontSize: '1rem',
-                        textTransform: 'uppercase',
-                        width: '100%',
-                        bgcolor: 'transparent',
-                        backdropFilter: 'blur(4px)',
-                        transition: 'all 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
-                        '&:hover': {
-                          bgcolor: 'rgba(255,255,255,0.1)',
+                {/* JOIN AS PROFESSIONAL - only when not authenticated */}
+                {!isAuthenticated && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6, duration: 0.8 }}
+                  >
+                    <HoverGlow borderRadius={radius.button} color="#FFFFFF" lift>
+                      <Button
+                        variant="outlined"
+                        size="large"
+                        startIcon={<PersonIcon />}
+                        onClick={() => setOpenRegister(true)}
+                        disableRipple
+                        sx={{
                           borderColor: '#FFFFFF',
                           color: '#FFFFFF',
-                          transform: 'translateY(-2px)',
-                          boxShadow: `0 12px 24px rgba(255,255,255,0.2)`,
-                        },
-                      }}
-                    >
-                      JOIN AS PROFESSIONAL
-                    </Button>
-                  </HoverGlow>
-                </motion.div>
+                          borderRadius: radius.button,
+                          px: 4,
+                          py: 1.5,
+                          fontWeight: 700,
+                          fontSize: '1rem',
+                          textTransform: 'uppercase',
+                          width: '100%',
+                          bgcolor: 'transparent',
+                          backdropFilter: 'blur(4px)',
+                          transition: 'all 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
+                          '&:hover': {
+                            bgcolor: 'rgba(255,255,255,0.1)',
+                            borderColor: '#FFFFFF',
+                            color: '#FFFFFF',
+                            transform: 'translateY(-2px)',
+                            boxShadow: `0 12px 24px rgba(255,255,255,0.2)`,
+                          },
+                        }}
+                      >
+                        JOIN AS PROFESSIONAL
+                      </Button>
+                    </HoverGlow>
+                  </motion.div>
+                )}
               </Box>
             </Grid>
-
             {/* Right column – floating mockup */}
             <Grid item xs={12} md={5} lg={4}>
               <motion.div
@@ -1317,7 +1339,6 @@ const Home: React.FC = () => {
           </Grid>
         </Container>
       </Box>
-
       {/* Why Choose Appointo? */}
       <Container maxWidth="lg" sx={{ py: 8, bgcolor: '#ffffff' }} className="reveal-up">
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
@@ -1362,7 +1383,6 @@ const Home: React.FC = () => {
           </Grid>
         </motion.div>
       </Container>
-
       {/* Features Section (Problem → Solution) */}
       <Box ref={featuresRef} id="features" sx={{ bgcolor: '#f9fbff', py: 8 }} className="reveal-up">
         <Container maxWidth="lg">
@@ -1468,7 +1488,6 @@ const Home: React.FC = () => {
           />
         </Container>
       </Box>
-
       {/* How It Works Section */}
       <Container ref={howItWorksRef} id="how-it-works" maxWidth="lg" sx={{ py: 8, bgcolor: '#ffffff' }} className="reveal-up">
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
@@ -1513,7 +1532,6 @@ const Home: React.FC = () => {
           </Grid>
         </motion.div>
       </Container>
-
       {/* Pricing Section */}
       <Container ref={pricingRef} id="pricing" maxWidth="lg" sx={{ py: 8, bgcolor: '#f5f9ff' }} className="reveal-up">
         <Typography variant="h2" align="center" sx={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.01em', mb: 5 }}>
@@ -1576,7 +1594,6 @@ const Home: React.FC = () => {
           })}
         </Grid>
       </Container>
-
       {/* Use Cases */}
       <Container maxWidth="lg" sx={{ py: 8, bgcolor: '#f5f9ff' }} className="reveal-up">
         <Typography variant="h2" align="center" sx={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.01em', mb: 5 }}>
@@ -1621,50 +1638,52 @@ const Home: React.FC = () => {
           </Grid>
         </motion.div>
       </Container>
-
-      {/* Statistics */}
-      <Container maxWidth="lg" sx={{ py: 8, bgcolor: '#ffffff' }} className="reveal-up">
+      {/* Statistics (modified to start counting when in view) */}
+      <Container
+        ref={statsRef}
+        maxWidth="lg"
+        sx={{ py: 8, bgcolor: '#ffffff' }}
+        className="reveal-up"
+      >
         <Grid container spacing={4} justifyContent="center">
           {(() => {
-  const stats = [
-    { number: 10, suffix: 'K+', label: 'Appointments' },
-    { number: 98, suffix: '%', label: 'Satisfaction' },
-    { display: '24/7', label: 'Support' },
-    { number: 50, suffix: '+', label: 'Integrations' },
-  ];
-
-  return stats.map((stat, idx) => (
-    <Grid item xs={6} sm={3} key={idx} style={{ transitionDelay: `${idx * 0.1}s` }}>
-      <Paper
-        sx={{
-          p: 3,
-          textAlign: 'center',
-          bgcolor: 'rgba(255,255,255,0.6)',
-          backdropFilter: 'blur(8px)',
-          borderRadius: radius.card,
-          border: '1px solid rgba(255,255,255,0.5)',
-          transition: 'all 0.3s',
-          '&:hover': {
-            transform: 'translateY(-4px)',
-            boxShadow: `0 20px 30px ${alpha(colors.primary, 0.1)}`,
-          },
-        }}
-      >
-        {'display' in stat ? (
-          <Typography variant="h3" sx={{ fontWeight: 700, color: colors.primary, mb: 1 }}>
-            {stat.display}
-          </Typography>
-        ) : (
-          <CountUp end={stat.number} suffix={stat.suffix} />
-        )}
-        <Typography color={colors.textSecondary}>{stat.label}</Typography>
-      </Paper>
-    </Grid>
-  ));
-})()}
+            const stats = [
+              { number: 10, suffix: 'K+', label: 'Appointments' },
+              { number: 98, suffix: '%', label: 'Satisfaction' },
+              { display: '24/7', label: 'Support' },
+              { number: 50, suffix: '+', label: 'Integrations' },
+            ];
+            return stats.map((stat, idx) => (
+              <Grid item xs={6} sm={3} key={idx} style={{ transitionDelay: `${idx * 0.1}s` }}>
+                <Paper
+                  sx={{
+                    p: 3,
+                    textAlign: 'center',
+                    bgcolor: 'rgba(255,255,255,0.6)',
+                    backdropFilter: 'blur(8px)',
+                    borderRadius: radius.card,
+                    border: '1px solid rgba(255,255,255,0.5)',
+                    transition: 'all 0.3s',
+                    '&:hover': {
+                      transform: 'translateY(-4px)',
+                      boxShadow: `0 20px 30px ${alpha(colors.primary, 0.1)}`,
+                    },
+                  }}
+                >
+                  {'display' in stat ? (
+                    <Typography variant="h3" sx={{ fontWeight: 700, color: colors.primary, mb: 1 }}>
+                      {stat.display}
+                    </Typography>
+                  ) : (
+                    <CountUp end={stat.number} suffix={stat.suffix} start={isStatsInView} />
+                  )}
+                  <Typography color={colors.textSecondary}>{stat.label}</Typography>
+                </Paper>
+              </Grid>
+            ));
+          })()}
         </Grid>
       </Container>
-
       {/* Security */}
       <Box sx={{ bgcolor: '#f8fbff', py: 8 }} className="reveal-up">
         <Container maxWidth="lg">
@@ -1701,7 +1720,6 @@ const Home: React.FC = () => {
           </Grid>
         </Container>
       </Box>
-
       {/* Testimonials with confetti */}
       <Container maxWidth="lg" sx={{ py: 8, bgcolor: '#ffffff' }} className="reveal-up" ref={testimonialRef}>
         <Typography variant="h2" align="center" sx={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.01em', mb: 5 }}>
@@ -1740,7 +1758,6 @@ const Home: React.FC = () => {
           ))}
         </Grid>
       </Container>
-
       {/* FAQ */}
       <Container maxWidth="md" sx={{ py: 8, bgcolor: '#ffffff' }} className="reveal-up">
         <Typography variant="h2" align="center" sx={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.01em', mb: 5 }}>
@@ -1769,7 +1786,6 @@ const Home: React.FC = () => {
           </Accordion>
         ))}
       </Container>
-
       {/* Final CTA */}
       <Box sx={{ bgcolor: '#f9fbff', py: 8 }} className="reveal-up">
         <Container maxWidth="md">
@@ -1802,57 +1818,99 @@ const Home: React.FC = () => {
             <Typography variant="body1" paragraph sx={{ mb: 4, color: colors.textSecondary, fontSize: '1.125rem' }}>
               Join thousands of satisfied users who trust Appointo.
             </Typography>
-
-            <Button
-              variant="contained"
-              size="large"
-              onClick={() => setOpenLogin(true)}
-              disableRipple
-              sx={{
-                position: 'relative',
-                display: 'inline-block',
-                px: 6,
-                py: 2,
-                borderRadius: radius.button,
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '1.1rem',
-                color: 'white',
-                background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
-                transition: 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
-                overflow: 'hidden',
-                boxShadow: `0 8px 20px ${alpha(colors.primary, 0.2)}`,
-                '&::before': {
-                  content: '""',
-                  position: 'absolute',
-                  inset: 0,
-                  borderRadius: 'inherit',
-                  background: 'rgba(255, 255, 255, 0.15)',
-                  opacity: 0,
-                  transition: 'opacity 0.3s ease',
-                  pointerEvents: 'none',
-                },
-                '&:hover::before': {
-                  opacity: 1,
-                },
-                '&:hover': {
-                  transform: 'translateY(-4px) scale(1.02)',
-                  boxShadow: `0 20px 30px ${alpha(colors.primary, 0.3)}`,
-                },
-              }}
-            >
-              Get Started Now
-            </Button>
+            {!isAuthenticated ? (
+              <Button
+                variant="contained"
+                size="large"
+                onClick={() => setOpenLogin(true)}
+                disableRipple
+                sx={{
+                  position: 'relative',
+                  display: 'inline-block',
+                  px: 6,
+                  py: 2,
+                  borderRadius: radius.button,
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                  fontSize: '1.1rem',
+                  color: 'white',
+                  background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
+                  transition: 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
+                  overflow: 'hidden',
+                  boxShadow: `0 8px 20px ${alpha(colors.primary, 0.2)}`,
+                  '&::before': {
+                    content: '""',
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: 'inherit',
+                    background: 'rgba(255, 255, 255, 0.15)',
+                    opacity: 0,
+                    transition: 'opacity 0.3s ease',
+                    pointerEvents: 'none',
+                  },
+                  '&:hover::before': {
+                    opacity: 1,
+                  },
+                  '&:hover': {
+                    transform: 'translateY(-4px) scale(1.02)',
+                    boxShadow: `0 20px 30px ${alpha(colors.primary, 0.3)}`,
+                  },
+                }}
+              >
+                Get Started Now
+              </Button>
+            ) : (
+              <Button
+                variant="contained"
+                size="large"
+                startIcon={<DashboardIcon />}
+                onClick={() => navigate('/dashboard')}
+                disableRipple
+                sx={{
+                  position: 'relative',
+                  display: 'inline-block',
+                  px: 6,
+                  py: 2,
+                  borderRadius: radius.button,
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                  fontSize: '1.1rem',
+                  color: 'white',
+                  background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
+                  transition: 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
+                  overflow: 'hidden',
+                  boxShadow: `0 8px 20px ${alpha(colors.primary, 0.2)}`,
+                  '&::before': {
+                    content: '""',
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: 'inherit',
+                    background: 'rgba(255, 255, 255, 0.15)',
+                    opacity: 0,
+                    transition: 'opacity 0.3s ease',
+                    pointerEvents: 'none',
+                  },
+                  '&:hover::before': {
+                    opacity: 1,
+                  },
+                  '&:hover': {
+                    transform: 'translateY(-4px) scale(1.02)',
+                    boxShadow: `0 20px 30px ${alpha(colors.primary, 0.3)}`,
+                  },
+                }}
+              >
+                Go to Dashboard
+              </Button>
+            )}
           </Paper>
         </Container>
       </Box>
-
       {/* Footer */}
       <Box ref={contactRef} id="contact">
         <Footer />
       </Box>
-
       {/* ========== MODALS ========== */}
       <GlassModal open={openLogin} onClose={() => setOpenLogin(false)}>
         <Typography variant="h5" align="center" gutterBottom sx={{ color: 'white', fontWeight: 600, mb: 3 }}>
@@ -1936,7 +1994,6 @@ const Home: React.FC = () => {
           </Box>
         </Box>
       </GlassModal>
-
       <GlassModal open={openRegister} onClose={() => setOpenRegister(false)}>
         <Typography variant="h5" align="center" gutterBottom sx={{ color: 'white', fontWeight: 600, mb: 3 }}>
           Create Account
@@ -2060,7 +2117,6 @@ const Home: React.FC = () => {
           </Box>
         </Box>
       </GlassModal>
-
       {/* Animation keyframes */}
       <style>{`
         @keyframes blink {
@@ -2124,5 +2180,4 @@ const Home: React.FC = () => {
     </Box>
   );
 };
-
 export default Home;
