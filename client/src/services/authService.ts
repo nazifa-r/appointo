@@ -1,6 +1,6 @@
 import { User, AuthResponse, LoginCredentials, RegisterCredentials } from '../types';
 
-const API_URL = 'http://localhost:5000/api/auth';
+const API_URL = 'http://localhost:5005/api/auth';
 
 const TOKEN_KEY = 'appointo_token';
 const USER_KEY = 'appointo_user';

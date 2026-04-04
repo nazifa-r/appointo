@@ -212,8 +212,8 @@ const Dashboard: React.FC = () => {
       
       // Choose endpoint based on user role
       const endpoint = user?.role === 'professional' 
-        ? 'http://localhost:5000/api/appointments/professional-appointments'
-        : 'http://localhost:5000/api/appointments/my-appointments';
+        ? 'http://localhost:5005/api/appointments/professional-appointments'
+        : 'http://localhost:5005/api/appointments/my-appointments';
       
       const response = await fetch(endpoint, {
         headers: {

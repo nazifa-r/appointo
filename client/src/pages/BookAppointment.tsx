@@ -331,7 +331,7 @@ const ProfessionalServiceSelector: React.FC<{
     const fetchProfessionals = async () => {
       setLoading(true);
       try {
-        const response = await fetch('http://localhost:5000/api/users/professionals');
+        const response = await fetch('http://localhost:5005/api/users/professionals');
         const data = await response.json();
         if (data.success) {
           setProfessionals(data.data);
@@ -352,7 +352,7 @@ const ProfessionalServiceSelector: React.FC<{
         setServicesLoading(true);
         setServices([]);
         try {
-          const response = await fetch(`http://localhost:5000/api/users/${selectedProfessional._id}/services`);
+          const response = await fetch(`http://localhost:5005/api/users/${selectedProfessional._id}/services`);
           const data = await response.json();
           if (data.success) {
             setServices(data.data);
@@ -520,7 +520,7 @@ const Calendar: React.FC<CalendarProps> = ({ selectedDate, onSelect, professiona
         setLoading(true);
         try {
           const response = await fetch(
-            `http://localhost:5000/api/availability/${professionalId}?month=${currentMonth.getMonth() + 1}&year=${currentMonth.getFullYear()}`
+            `http://localhost:5005/api/availability/${professionalId}?month=${currentMonth.getMonth() + 1}&year=${currentMonth.getFullYear()}`
           );
           const data = await response.json();
           if (data.success) {
@@ -1127,7 +1127,7 @@ const BookAppointment: React.FC = () => {
           const formattedDate = selectedDate.toISOString().split('T')[0];
           const token = localStorage.getItem('appointo_token');
           const response = await fetch(
-            `http://localhost:5000/api/availability/${selectedProfessional._id}/slots?date=${formattedDate}`,
+            `http://localhost:5005/api/availability/${selectedProfessional._id}/slots?date=${formattedDate}`,
             {
               headers: {
                 'Authorization': `Bearer ${token}`
@@ -1179,7 +1179,7 @@ const BookAppointment: React.FC = () => {
         
         const formattedDate = selectedDate?.toISOString().split('T')[0];
         
-        const response = await fetch('http://localhost:5000/api/appointments', {
+        const response = await fetch('http://localhost:5005/api/appointments', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
